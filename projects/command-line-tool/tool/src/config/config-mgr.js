@@ -13,9 +13,14 @@ const configLoader = cosmiconfigSync('tool');
 const log = logger('Config');
 
 /**
+ * @typedef {Object} Config
+ * @property {number} port - The port number to start the application on
+ */
+
+/**
  * Retrieves the configuration object from the nearest package.json file.
- * If no configuration is found, returns a default configuration.c
- * @returns {Promise<{ port: number }>} The configuration object
+ * If no configuration is found, returns a default configuration.
+ * @returns {Promise<Config>} The configuration object
  */
 
 export async function getConfig() {
@@ -39,15 +44,4 @@ export async function getConfig() {
     log.log('Found configuration', JSON.stringify(result.config))
     return result.config
   }
-
-  // const pkgPath = await packageUpSync({ cwd: process.cwd() });
-  // const pkgContent = readFileSync(pkgPath, 'utf-8');
-  // const pkg = JSON.parse(pkgContent);
-  // if (pkg.tool) {
-  //   console.log(chalk.greenBright('Found configuration'), pkg.tool);
-  //   return pkg.tool;
-  // } else {
-  //   console.log(chalk.yellow('Could not find configuration, using default'));
-  //   return { port: 1234 };
-  // }
 }

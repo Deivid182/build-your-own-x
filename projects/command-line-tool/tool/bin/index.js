@@ -11,15 +11,12 @@ import { logger } from '../src/lib/logger.js';
 const log = logger('CLI');
 
 function usage() {
-  console.log(`
-    ${chalk.bold('Usage: my-tool [options]')}
-
-    ${chalk.greenBright('Options:')}
-      --start       Start the application
-      --build       Build the application
-      -h, --help    Show help information
-      -v, --version Show version information
-  `);
+  log.info('Usage: my-tool [options]');
+  log.info('Options:');
+  log.info('  --start       Start the application');
+  log.info('  --build       Build the application');
+  log.info('  -h, --help    Show help information');
+  log.info('  -v, --version Show version information');
 }
 
 async function main() {
