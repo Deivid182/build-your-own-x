@@ -1,8 +1,6 @@
-import type { Route } from "./router"
+import type { RouteProps } from "./router"
 
-type RouteProps = Route
-
-export default function Route({ path, Component }: RouteProps) {
+export function Route({ path, Component }: RouteProps) {
   
   void path, Component;
   return (

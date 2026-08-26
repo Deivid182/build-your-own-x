@@ -1,17 +1,16 @@
-import { Router, type Route as RouteType } from "./lib/components/router";
-import Route from "./lib/components/route";
+import { Router, type RouteProps as RouteType } from "./lib/components/router";
+import { Route } from "./lib/components/route";
 
 import { lazy, type ComponentType } from "react";
 
 type RouteParams = Partial<Record<string, string | string[]>>;
 
-type RouteProps = {
+type RouteParamsProps = {
   routeParams: RouteParams;
-  lang?: string;
 };
 
 const withRouteProps = (Component: ComponentType<any>) => {
-  const WrappedComponent = ({ routeParams }: RouteProps) => (
+  const WrappedComponent = ({ routeParams }: RouteParamsProps) => (
     <Component routeParams={routeParams} lang={"en"} />
   );
 
@@ -33,7 +32,7 @@ const routes: RouteType[] = [
   },
   {
     path: "/search/:query",
-    Component: ({ routeParams }: RouteProps) => <h1>You have searched for {routeParams.query}</h1>
+    Component: ({ routeParams }: RouteParamsProps) => <h1>You have searched for {routeParams.query}</h1>
   }
 ]
 

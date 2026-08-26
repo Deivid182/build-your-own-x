@@ -6,13 +6,13 @@ import { getCurrentPath } from "../utils/get-current-path";
 
 export type RouteParams = Partial<Record<string, string | string[]>>
 
-export interface Route {
+export interface RouteProps {
   path: string,
   Component: ComponentType<{ routeParams: RouteParams }>
 }
 
 export interface RouterProps {
-  routes: Route[]
+  routes: RouteProps[]
   defaultComponent?: ComponentType<{ routeParams: RouteParams }>
   children: React.ReactNode
 }
@@ -38,7 +38,7 @@ export function Router ({ routes, defaultComponent: DefaultComponent = NotFound,
     const { props, type } = child;
     const routeName = typeof type === "function" ? type.name : typeof type === "string" ? type : undefined;
 
-    return routeName === "Route" ? [props as Route] : [];
+    return routeName === "Route" ? [props as RouteProps] : [];
   });
 
   const routesToUse = routes.concat(routesFromChildren);
